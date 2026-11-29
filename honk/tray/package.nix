@@ -1,37 +1,42 @@
-{ lib, stdenvNoCC, python3, gtk3, libayatana-appindicator, gobject-introspection,
-  wrapGAppsHook3, makeWrapper, systemd, xvfb-run, dbus }:
-let python = python3.withPackages (ps: [ ps.pygobject3 ]);
-in stdenvNoCC.mkDerivation (finalAttrs: {
+{ stdenv, pkg-config, glib, systemd, zenity, dbus }:
+stdenv.mkDerivation (finalAttrs: {
   pname = "honk-tray";
-  version = "0.1.0";
+  version = "0.2.0";
   src = ./.;
-  nativeBuildInputs = [ wrapGAppsHook3 makeWrapper gobject-introspection ];
-  buildInputs = [ gtk3 libayatana-appindicator ];
-  dontBuild = true;
+  nativeBuildInputs = [ pkg-config ];
+  buildInputs = [ glib ];
+  buildPhase = ''
+    runHook preBuild
+    $CC -std=c11 -Wall -O2 tray.c $(pkg-config --cflags --libs gio-2.0) \
+      -DSYSTEMCTL='"${systemd}/bin/systemctl"' -DZENITY='"${zenity}/bin/zenity"' \
+      "-DTRAY_XML=\"$out/share/honk-tray/tray.xml\"" \
+      "-DICONS=\"$out/share/icons/hicolor/scalable/apps\"" \
+      "-DLOG_VIEWER=\"$out/libexec/honk-tray-logs\"" -o honk-tray
+    runHook postBuild
+  '';
   installPhase = ''
-    mkdir -p "$out/lib/honk-tray" "$out/bin" "$out/share/icons/hicolor/scalable/apps" "$out/share/applications"
-    cp *.py "$out/lib/honk-tray/"
-    cp icons/*.svg "$out/share/icons/hicolor/scalable/apps/"
-    substituteInPlace "$out/lib/honk-tray/tray.py" \
-      --replace-fail '@systemctl@' '${systemd}/bin/systemctl' \
+    runHook preInstall
+    install -Dm755 honk-tray "$out/bin/honk-tray"
+    install -Dm644 tray.xml "$out/share/honk-tray/tray.xml"
+    install -Dm755 logs.sh "$out/libexec/honk-tray-logs"
+    substituteInPlace "$out/libexec/honk-tray-logs" \
       --replace-fail '@journalctl@' '${systemd}/bin/journalctl' \
-      --replace-fail '@icons@' "$out/share/icons/hicolor/scalable/apps"
-    makeWrapper ${python}/bin/python3 "$out/bin/honk-tray" \
-      --add-flags "$out/lib/honk-tray/tray.py"
-    cp honk-tray.desktop "$out/share/applications/"
+      --replace-fail '@zenity@' '${zenity}/bin/zenity'
+    install -Dm644 -t "$out/share/icons/hicolor/scalable/apps" icons/*.svg
+    install -Dm644 honk-tray.desktop "$out/share/applications/honk-tray.desktop"
     substituteInPlace "$out/share/applications/honk-tray.desktop" \
       --replace-fail 'Exec=honk-tray' "Exec=$out/bin/honk-tray"
+    runHook postInstall
   '';
-  passthru.tests.smoke = stdenvNoCC.mkDerivation {
+  passthru.tests.smoke = stdenv.mkDerivation {
     name = "honk-tray-smoke";
     dontUnpack = true;
-    nativeBuildInputs = [ xvfb-run dbus ];
+    nativeBuildInputs = [ dbus glib ];
     buildPhase = ''
-      export HOME="$TMPDIR/home"
-      mkdir -p "$HOME"
-      export GDK_BACKEND=x11
+      export HOME="$TMPDIR"
+      export DBUS_SYSTEM_BUS_ADDRESS=unix:path="$TMPDIR/no-system-bus"
       dbus-run-session --config-file=${dbus}/share/dbus-1/session.conf -- \
-        xvfb-run -a ${finalAttrs.finalPackage}/bin/honk-tray --self-test
+        bash ${./smoke.sh} ${finalAttrs.finalPackage}/bin/honk-tray
     '';
     installPhase = "touch $out";
   };
