@@ -1,14 +1,14 @@
 {
-  "version": "0.1.0-beta.7",
-  "doonaVersion": "0.1.0-rc.7",
+  "version": "0.1.0-beta.8",
+  "doonaVersion": "0.1.0-rc.10",
   "sources": {
     "x86_64-linux": {
-      "url": "https://github.com/daeuniverse/honk/releases/download/v0.1.0-beta.7/honk-core-v0.1.0-beta.7-x86_64-unknown-linux-musl-full.tar.gz",
-      "hash": "sha256-nz0iSo3OOPfhUcYUB6tu3bPHoYJ18T6zdDMCsaEgxmw="
+      "url": "https://github.com/daeuniverse/honk/releases/download/v0.1.0-beta.8/honk-core-v0.1.0-beta.8-x86_64-unknown-linux-musl-full.tar.gz",
+      "hash": "sha256-INeFp4bV3e9S/u0bRlzqfwvJy7xfXWUEM+UHjLwal50="
     },
     "aarch64-linux": {
-      "url": "https://github.com/daeuniverse/honk/releases/download/v0.1.0-beta.7/honk-core-v0.1.0-beta.7-aarch64-unknown-linux-musl-full.tar.gz",
-      "hash": "sha256-J/fsJAdm8BR/MJ3NRjk7uKIMdmEUBSOiAldNiTCeOY0="
+      "url": "https://github.com/daeuniverse/honk/releases/download/v0.1.0-beta.8/honk-core-v0.1.0-beta.8-aarch64-unknown-linux-musl-full.tar.gz",
+      "hash": "sha256-BZ2G1ER1jk3SqlhApV3jUjvn/BqIfie/6/VyoncduKg="
     }
   }
 }
