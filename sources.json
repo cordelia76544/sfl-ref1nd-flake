@@ -1,13 +1,13 @@
 {
-  "version": "1.14.11-reF1nd",
+  "version": "1.14.12-reF1nd",
   "sources": {
     "x86_64-linux": {
-      "url": "https://github.com/reF1nd/sing-box-releases/releases/download/v1.14.11-reF1nd/SFL-1.14.11-reF1nd-amd64.deb",
-      "hash": "sha256-sZZPw1vba1N0OYXYzO6MV9AI3usyX7f9DTe8y3eU2OY="
+      "url": "https://github.com/reF1nd/sing-box-releases/releases/download/v1.14.12-reF1nd/SFL-1.14.12-reF1nd-amd64.deb",
+      "hash": "sha256-COlyHy+IIZGEDsbhaZfII1oJk7SFKiujOijUnHQVo1k="
     },
     "aarch64-linux": {
-      "url": "https://github.com/reF1nd/sing-box-releases/releases/download/v1.14.11-reF1nd/SFL-1.14.11-reF1nd-arm64.deb",
-      "hash": "sha256-S1pTULVYf3dV2S0GgPpV121TQ6hrsgO4lL2N6oWqO7Q="
+      "url": "https://github.com/reF1nd/sing-box-releases/releases/download/v1.14.12-reF1nd/SFL-1.14.12-reF1nd-arm64.deb",
+      "hash": "sha256-4X/CmCs2RsHrKWzvCD0AC5GvW2FJaKwrs3zQ6wFetao="
     }
   }
 }
